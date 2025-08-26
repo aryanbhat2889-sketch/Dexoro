@@ -1,7 +1,8 @@
 export type BinanceDataType = {
   data: {
     symbol: SymbolTypes;
-    price: string;
+    ask: number;
+    bid: number;
     T: number;
   };
 };

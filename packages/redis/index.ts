@@ -5,15 +5,33 @@ import path from 'path';
 
 dotenv.config({ path: path.resolve(__dirname, './env') });
 
-let redisClient: RedisClientType | null = null;
+let publisher: RedisClientType | null = null;
+let subscriber: RedisClientType | null = null;
 
-export async function getRedisClient(): Promise<RedisClientType> {
-  if (!redisClient) {
-    redisClient = createClient({
+export async function getPublisher(): Promise<RedisClientType> {
+  if (!publisher) {
+    publisher = createClient({
       url: process.env.REDIS_URL ?? 'redis://localhost:6379',
     });
 
-    await redisClient.connect();
+    publisher.on('error', (err) =>
+      console.error('Redis Publisher Error:', err)
+    );
+    await publisher.connect();
   }
-  return redisClient;
+  return publisher;
+}
+
+export async function getSubscriber(): Promise<RedisClientType> {
+  if (!subscriber) {
+    subscriber = createClient({
+      url: process.env.REDIS_URL ?? 'redis://localhost:6379',
+    });
+
+    subscriber.on('error', (err) =>
+      console.error('Redis Subscriber Error:', err)
+    );
+    await subscriber.connect();
+  }
+  return subscriber;
 }

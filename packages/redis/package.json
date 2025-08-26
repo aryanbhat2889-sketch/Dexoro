@@ -8,6 +8,9 @@
   "peerDependencies": {
     "typescript": "^5.0.0"
   },
+  "exports": {
+    ".": "./index.ts"
+  },
   "dependencies": {
     "dotenv": "^17.2.1",
     "redis": "^5.8.2"

@@ -4,10 +4,11 @@ import type {
   IncomingBinanceCoinsType,
   MappedBinanceCoinsDataType,
 } from '@repo/types';
-import { redisClient } from '@repo/redis';
+import { enqueue, redisClient } from '@repo/redis';
 
 const ASK_MARKUP = 0.013;
 const BID_MARKDOWN = 0.012;
+const QUEUE_NAME = 'prices';
 
 const ws = new WebSocket(
   'wss://stream.binance.com:9443/stream?streams=btcusdt@trade/ethusdt@trade'
@@ -35,6 +36,8 @@ ws.onmessage = async (message) => {
     };
     const redis = await redisClient();
     await redis.publish('prices', JSON.stringify(mapped));
+    const payloadStringified = JSON.stringify(mapped);
+    await redis.lPush(QUEUE_NAME, payloadStringified);
   }
 };
 

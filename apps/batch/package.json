@@ -6,7 +6,8 @@
     "@types/bun": "latest"
   },
   "dependencies": {
-    "@repo/db": "*"
+    "@repo/db": "*",
+    "@repo/redis": "*"
   },
   "peerDependencies": {
     "typescript": "^5.0.0"

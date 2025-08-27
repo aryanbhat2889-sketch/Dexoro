@@ -39,7 +39,6 @@ FROM trade_price
 GROUP BY bucket, symbol
 WITH NO DATA;
 
-
 SELECT add_continuous_aggregate_policy(
   'candlestick_1m',
   start_offset => INTERVAL '1 hour',
@@ -61,7 +60,6 @@ SELECT
 FROM trade_price
 GROUP BY bucket, symbol
 WITH NO DATA;
-
 
 SELECT add_continuous_aggregate_policy(
   'candlestick_5m',
@@ -85,7 +83,6 @@ FROM trade_price
 GROUP BY bucket, symbol
 WITH NO DATA;
 
-
 SELECT add_continuous_aggregate_policy(
   'candlestick_15m',
   start_offset => INTERVAL '4 hours',
@@ -107,7 +104,6 @@ SELECT
 FROM trade_price
 GROUP BY bucket, symbol
 WITH NO DATA;
-
 
 SELECT add_continuous_aggregate_policy(
   'candlestick_30m',
@@ -131,7 +127,6 @@ FROM trade_price
 GROUP BY bucket, symbol
 WITH NO DATA;
 
-
 SELECT add_continuous_aggregate_policy(
   'candlestick_1h',
   start_offset => INTERVAL '12 hours',
@@ -153,7 +148,6 @@ SELECT
 FROM trade_price
 GROUP BY bucket, symbol
 WITH NO DATA;
-
 
 SELECT add_continuous_aggregate_policy(
   'candlestick_1d',

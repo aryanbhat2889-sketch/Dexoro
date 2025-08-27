@@ -1,3 +1,5 @@
+import type { TradeType } from './trade';
+
 export type UserAccount = {
   id: string;
   password: string;
@@ -16,4 +18,4 @@ export type UserAccount = {
   };
 };
 
-type TradeType = 'buy' | 'sell';
+export type UserAccountInfo = Omit<UserAccount, 'password'>;

@@ -1,18 +1,9 @@
 import type { SignupInputType } from '@repo/zod/schemas';
-
-interface User {
-  id: string;
-  password: string;
-  balance: {
-    usd: number;
-    btc?: number;
-    eth?: number;
-  };
-}
+import type { UserAccount } from '../types/user.account';
 
 export class Users {
   private static instance: Users;
-  private users: User[] = [];
+  private users: UserAccount[] = [];
 
   private constructor() {}
 
@@ -28,7 +19,9 @@ export class Users {
       id: userData.id,
       password: userData.password,
       balance: {
-        usd: Math.ceil(Math.random() * 10000),
+        usd: {
+          qty: Math.ceil(Math.random() * 10000),
+        },
       },
     };
     this.users.push(user);
@@ -38,5 +31,9 @@ export class Users {
   }
   public getUser(id: string) {
     return this.users.find((user) => user.id === id);
+  }
+  public getUserBalance(id: string) {
+    const user = this.users.find((user) => user.id === id);
+    return user?.balance;
   }
 }

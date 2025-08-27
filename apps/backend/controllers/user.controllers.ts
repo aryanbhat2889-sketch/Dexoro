@@ -1,6 +1,7 @@
 import {
   SigninInputSchema,
   SignupInputSchema,
+  type SigninInputType,
   type SignupInputType,
 } from '@repo/zod/schemas';
 
@@ -61,7 +62,7 @@ export const userSignin = async (
     }
 
     const user = await userService.getUser(
-      validatedPayload.data as SignupInputType
+      validatedPayload.data as SigninInputType
     );
 
     res.status(200).json({
@@ -96,18 +97,23 @@ export const getUserBalance = async (
       return;
     }
 
-    const user = await userService.getUser(
-      validatedPayload.data as SignupInputType
+    const balance = await userService.getUserBalance(
+      validatedPayload.data as SigninInputType
     );
 
     res.status(200).json({
-      user,
+      balance,
     });
   } catch (e) {
     if (e instanceof Error) {
       if (e.message.includes('does not exist')) {
         res.status(403).json({
           msg: 'User does not exist',
+        });
+        return;
+      } else if (e.message.includes('Incorrect')) {
+        res.status(403).json({
+          msg: 'Incorrect password',
         });
         return;
       } else {

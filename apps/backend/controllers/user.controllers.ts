@@ -80,3 +80,39 @@ export const userSignin = async (
     }
   }
 };
+export const getUserBalance = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    const payload = req.body;
+    const validatedPayload = SigninInputSchema.safeParse(payload);
+
+    if (!validatedPayload.success) {
+      res.status(400).json({
+        msg: 'Invalid inputs',
+      });
+      return;
+    }
+
+    const user = await userService.getUser(
+      validatedPayload.data as SignupInputType
+    );
+
+    res.status(200).json({
+      user,
+    });
+  } catch (e) {
+    if (e instanceof Error) {
+      if (e.message.includes('does not exist')) {
+        res.status(403).json({
+          msg: 'User does not exist',
+        });
+        return;
+      } else {
+        next(e);
+      }
+    }
+  }
+};

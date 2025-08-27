@@ -1,12 +1,10 @@
-import { pool } from './index';
+import pool from '.';
 
 export interface TradePrice {
-  id?: number;
   symbol: string;
   ask_price: number;
   bid_price: number;
   trade_time: Date;
-  inserted_at?: Date;
 }
 
 export async function insertTradesBulk(

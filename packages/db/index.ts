@@ -20,13 +20,13 @@ async function initDb() {
   try {
     await pool
       .query(initialiseTimeScale)
-      .then(() => console.log('✅ Timescale extension initialised'));
+      .then(() => console.log('Timescale extension initialised'));
 
     await pool
       .query(schema)
-      .then(() => console.log('✅ Schema initialised'));
+      .then(() => console.log('Schema initialised'));
   } catch (err) {
-    console.error('❌ Error initialising database:', err);
+    console.error('Error initialising database:', err);
   } finally {
     await pool.end();
   }

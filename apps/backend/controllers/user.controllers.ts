@@ -3,7 +3,7 @@ import {
   SignupInputSchema,
   type SignupInputType,
 } from '@repo/zod/schemas';
-import { Users } from '../users';
+
 import type { NextFunction, Request, Response } from 'express';
 import { userService } from '../services/user.service';
 

@@ -24,6 +24,7 @@ ws.onmessage = async (message) => {
   if (data) {
     const ask_price = Number(data.p) + Number(data.p) * ASK_MARKUP;
     const bid_price = Number(data.p) - Number(data.p) * BID_MARKDOWN;
+
     const mapped: MappedBinanceCoinsDataType = {
       data: {
         symbol: data.s,

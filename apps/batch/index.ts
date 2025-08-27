@@ -11,9 +11,6 @@ async function BatchToDB() {
       return JSON.parse(item);
     });
 
-    console.log(items);
-    console.log(parsedItems);
-
     if (!parsedItems) {
       return;
     }

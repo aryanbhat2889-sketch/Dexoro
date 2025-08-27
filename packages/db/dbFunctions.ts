@@ -30,9 +30,9 @@ async function insertTrade(
   `;
   const { data } = incomingData;
   const values = [data.symbol, data.ask, data.bid, data.T];
-  console.log('values', values);
+
   const res = await pool.query(query, values);
-  console.log(res.rows[0]);
+
   return res.rows[0];
 }
 

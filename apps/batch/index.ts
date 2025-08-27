@@ -21,7 +21,6 @@ async function BatchToDB() {
     }
     parsedItems;
     await insertTradesBulk(parsedItems);
-    console.log('after insert');
   } catch (e) {
     console.error('error', e);
   }

@@ -1,7 +1,5 @@
-import { readFileSync } from 'fs';
 import { Client } from 'pg';
-
-const initSql = readFileSync('./timescale.sql', 'utf-8');
+import { initSql } from './initSql';
 
 async function main() {
   if (!process.env.TIMESCALE_DB)
@@ -22,6 +20,7 @@ async function main() {
     for (const stmt of statements) {
       await client.query(stmt);
     }
+    console.log('Tables created');
   } catch (error) {
     console.error('Error initializing database:', error);
     throw error;

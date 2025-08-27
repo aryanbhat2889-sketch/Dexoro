@@ -1,14 +1,11 @@
-import pool from '.';
+import type { MappedBinanceCoinsDataType } from '@repo/types';
+import { pool } from './index';
+import { dbConnect } from './index';
 
-export interface TradePrice {
-  symbol: string;
-  ask_price: number;
-  bid_price: number;
-  trade_time: Date;
-}
+await dbConnect();
 
 export async function insertTradesBulk(
-  data: TradePrice[]
+  data: MappedBinanceCoinsDataType[]
 ): Promise<void> {
   const promiseArray = data.map((trade) => {
     return insertTrade(trade);
@@ -23,26 +20,26 @@ export async function insertTradesBulk(
     });
 }
 
-async function insertTrade(data: TradePrice): Promise<TradePrice> {
+async function insertTrade(
+  incomingData: MappedBinanceCoinsDataType
+): Promise<MappedBinanceCoinsDataType> {
   const query = `
-    INSERT INTO trade_price (symbol, ask_price, bid_price, trade_time)
-    VALUES ($1, $2, $3, $4)
+    INSERT INTO trade_price (symbol, ask_price, bid_price, time)
+    VALUES ($1, $2, $3, to_timestamp($4))
     RETURNING *;
   `;
-  const values = [
-    data.symbol,
-    data.ask_price,
-    data.bid_price,
-    data.trade_time,
-  ];
+  const { data } = incomingData;
+  const values = [data.symbol, data.ask, data.bid, data.T];
+  console.log('values', values);
   const res = await pool.query(query, values);
+  console.log(res.rows[0]);
   return res.rows[0];
 }
 
 export async function getRecentTrades(
   symbol: string,
   limit = 100
-): Promise<TradePrice[]> {
+): Promise<MappedBinanceCoinsDataType[]> {
   const query = `
     SELECT * FROM trade_price
     WHERE symbol = $1

@@ -13,6 +13,7 @@
     "typescript": "^5.0.0"
   },
   "dependencies": {
+    "@repo/types": "*",
     "@types/pg": "^8.15.5",
     "dotenv": "^17.2.1",
     "pg": "^8.16.3"

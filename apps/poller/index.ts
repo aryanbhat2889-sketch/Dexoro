@@ -1,10 +1,10 @@
 import WebSocket from 'ws';
 
-import { getPublisher } from '@repo/redis';
 import type {
   IncomingBinanceCoinsType,
   MappedBinanceCoinsDataType,
 } from '@repo/types';
+import { redisClient } from '@repo/redis';
 
 const ASK_MARKUP = 0.013;
 const BID_MARKDOWN = 0.012;
@@ -33,7 +33,7 @@ ws.onmessage = async (message) => {
         T: data.T,
       },
     };
-    const redis = await getPublisher();
+    const redis = await redisClient();
     await redis.publish('prices', JSON.stringify(mapped));
   }
 };

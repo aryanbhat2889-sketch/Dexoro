@@ -9,9 +9,23 @@ export interface TradePrice {
   inserted_at?: Date;
 }
 
-export async function insertTradePrice(
-  data: TradePrice
-): Promise<TradePrice> {
+export async function insertTradesBulk(
+  data: TradePrice[]
+): Promise<void> {
+  const promiseArray = data.map((trade) => {
+    return insertTrade(trade);
+  });
+
+  Promise.all(promiseArray)
+    .then(() => {
+      console.log('Promises executed');
+    })
+    .catch((e) => {
+      console.error(e);
+    });
+}
+
+async function insertTrade(data: TradePrice): Promise<TradePrice> {
   const query = `
     INSERT INTO trade_price (symbol, ask_price, bid_price, trade_time)
     VALUES ($1, $2, $3, $4)

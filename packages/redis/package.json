@@ -12,6 +12,8 @@
     ".": "./index.ts"
   },
   "dependencies": {
+    "@repo/types": "*",
+    "@repo/db": "*",
     "dotenv": "^17.2.1",
     "redis": "^5.8.2"
   }

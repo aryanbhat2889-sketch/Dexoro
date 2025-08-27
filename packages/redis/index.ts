@@ -2,36 +2,47 @@ import type { RedisClientType } from '@redis/client';
 import { createClient } from 'redis';
 import dotenv from 'dotenv';
 import path from 'path';
+import type { MappedBinanceCoinsDataType } from '@repo/types';
 
 dotenv.config({ path: path.resolve(__dirname, './env') });
 
-let publisher: RedisClientType | null = null;
-let subscriber: RedisClientType | null = null;
+let client: RedisClientType | null = null;
 
-export async function getPublisher(): Promise<RedisClientType> {
-  if (!publisher) {
-    publisher = createClient({
+export async function redisClient(): Promise<RedisClientType> {
+  if (!client) {
+    client = createClient({
       url: process.env.REDIS_URL ?? 'redis://localhost:6379',
     });
 
-    publisher.on('error', (err) =>
-      console.error('Redis Publisher Error:', err)
+    client.on('error', (err) =>
+      console.error('Redis client Error:', err)
     );
-    await publisher.connect();
+    await client.connect();
   }
-  return publisher;
+  return client;
 }
 
-export async function getSubscriber(): Promise<RedisClientType> {
-  if (!subscriber) {
-    subscriber = createClient({
-      url: process.env.REDIS_URL ?? 'redis://localhost:6379',
-    });
+export async function enqueue(
+  queueName: string,
+  payload: MappedBinanceCoinsDataType
+) {
+  const redis = await redisClient();
+  const payloadStringified = JSON.stringify(payload);
+  await redis.lPush(queueName, payloadStringified);
+}
 
-    subscriber.on('error', (err) =>
-      console.error('Redis Subscriber Error:', err)
-    );
-    await subscriber.connect();
-  }
-  return subscriber;
+export async function dequeueTillLimit(
+  queueName: string,
+  limit: number
+) {
+  const redis = await redisClient();
+  const items = await redis.rPopCount(queueName, limit);
+  return items;
+}
+
+export async function queueLength(
+  queueName: string
+): Promise<number> {
+  const redis = await redisClient();
+  return redis.lLen(queueName);
 }

@@ -1,4 +1,7 @@
-import type { SignupInputType } from '@repo/zod/schemas';
+import type {
+  SigninInputType,
+  SignupInputType,
+} from '@repo/zod/schemas';
 import { Users } from '../users';
 
 class UserService {
@@ -13,6 +16,25 @@ class UserService {
     }
 
     userInstance.addUser(data);
+  }
+
+  async getUser(data: SigninInputType) {
+    const userInstance = Users.getInstance();
+    const users = userInstance.getUsers();
+    const isUser = users.find((user) => data.id === user.id);
+
+    if (!isUser) {
+      throw new Error('User does not exist');
+    }
+
+    if (isUser.password !== data.password) {
+      throw new Error('Incorrect password');
+    }
+
+    return {
+      id: isUser.id,
+      balance: isUser.balance,
+    };
   }
 }
 

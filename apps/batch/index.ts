@@ -2,7 +2,7 @@ import { insertTradesBulk } from '@repo/db/functions';
 import { dequeueTillLimit } from '@repo/redis';
 import type { MappedBinanceCoinsDataType } from '@repo/types';
 
-const QUEUE_NAME = 'prices';
+const QUEUE_NAME = 'prices_db';
 const timeInterval = 10 * 1000;
 
 async function BatchToDB() {

@@ -7,7 +7,7 @@ import {
 } from '@repo/types';
 
 class OrderService {
-  async placeOrder(orderData: OrderSchemaType) {
+  async placeOrderBuy(orderData: OrderSchemaType) {
     const redis = await redisClient();
     const dataArray: DataArrayBinanceCoinsData[] = [];
 
@@ -29,5 +29,7 @@ class OrderService {
 
     return;
   }
+
+  async placeOrderSell() {}
 }
 export const orderService = new OrderService();

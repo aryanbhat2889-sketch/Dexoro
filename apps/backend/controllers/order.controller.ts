@@ -17,16 +17,26 @@ export const orderOpen = async (
       });
       return;
     }
+    const typeOfOrder = validatedPayload.data.type;
+    switch (typeOfOrder) {
+      case 'long':
+        await orderService.placeOrderBuy(
+          validatedPayload.data as OrderSchemaType
+        );
+        break;
 
-    await orderService.placeOrder(
-      validatedPayload.data as OrderSchemaType
-    );
+      case 'short':
+        await orderService.placeOrderSell();
+        break;
+
+      default:
+        throw new Error('Unknown order type');
+    }
 
     res.status(201).json({
       msg: 'Order placed',
     });
   } catch (e) {
-    console.log(e);
     if (e instanceof Error) {
       next(e);
     }

@@ -1,1 +1,11 @@
 @import 'tailwindcss';
+
+:root {
+  --theme-color: oklch(35% 0.17 263);
+  --theme-color-text: oklch(62% 2% 286deg);
+}
+
+@theme {
+  --color-mint-500: var(--theme-color);
+  --color-gray-500: var(--theme-color-text);
+}

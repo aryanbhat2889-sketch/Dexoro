@@ -1,32 +1,32 @@
 import type { OrderSchemaType } from '@repo/zod/schemas';
 import { redisClient } from '@repo/redis';
-import type { MappedBinanceCoinsDataType } from '@repo/types';
-
-const QUEUE_NAME = 'prices';
+import {
+  PUB_SUB_NAME,
+  type DataArrayBinanceCoinsData,
+  type MappedBinanceCoinsDataType,
+} from '@repo/types';
 
 class OrderService {
   async placeOrder(orderData: OrderSchemaType) {
     const redis = await redisClient();
-    let incomingData;
-    const dataArray = [];
+    const dataArray: DataArrayBinanceCoinsData[] = [];
 
-    await redis.subscribe(QUEUE_NAME, async (message: string) => {
+    await redis.subscribe(PUB_SUB_NAME, async (message: string) => {
       const parsedData: MappedBinanceCoinsDataType =
         JSON.parse(message);
+
       const { data } = parsedData;
-      console.log('data', data);
-      console.log('code reached here 1');
-      incomingData = {
-        symbol: data.symbol,
-        ask: data.ask,
-        bid: data.bid,
-        T: data.T,
-      };
-      console.log('code reached here 2');
-      return;
+
+      if (dataArray.length === 1) {
+        await redis.unsubscribe(PUB_SUB_NAME);
+        return;
+      }
+
+      if (orderData.asset === data.symbol && dataArray.length === 0) {
+        dataArray.push(data);
+      }
     });
-    await redis.unsubscribe(QUEUE_NAME);
-    console.log('outside redis subscribe');
+
     return;
   }
 }

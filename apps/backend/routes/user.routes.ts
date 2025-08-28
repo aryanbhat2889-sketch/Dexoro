@@ -3,7 +3,7 @@ import {
   getUserBalance,
   userSignin,
   userSignup,
-} from '../controllers/user.controllers';
+} from '../controllers/user.controller';
 
 export const userRouter = Router();
 

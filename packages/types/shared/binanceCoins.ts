@@ -4,8 +4,15 @@ export type MappedBinanceCoinsDataType = {
     symbol: SymbolTypes;
     ask: number;
     bid: number;
-    T: number;
+    trade_time: number;
   };
+};
+
+export type DataArrayBinanceCoinsData = {
+  symbol: SymbolTypes;
+  ask: number;
+  bid: number;
+  trade_time: number;
 };
 
 type EventType = 'trade';

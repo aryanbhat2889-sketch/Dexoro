@@ -29,7 +29,7 @@ async function insertTrade(
     RETURNING *;
   `;
   const { data } = incomingData;
-  const values = [data.symbol, data.ask, data.bid, data.T];
+  const values = [data.symbol, data.ask, data.bid, data.trade_time];
 
   const res = await pool.query(query, values);
 

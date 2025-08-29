@@ -13,7 +13,7 @@ export const orderOpen = async (
 
     if (!validatedPayload.success) {
       res.status(400).json({
-        msg: 'Invalid order',
+        msg: 'Incorrect inputs',
       });
       return;
     }

@@ -6,7 +6,7 @@ import jwt from 'jsonwebtoken';
 
 import type { UserAccountInfo } from '../types/user.account';
 import { Users } from '../in_memory_data/users';
-import { hashPassword } from '../utils/password';
+import { comparePassword, hashPassword } from '../utils/password';
 
 class UserService {
   async addUser(data: SignupInputType): Promise<string> {
@@ -30,9 +30,7 @@ class UserService {
     return createdUserId;
   }
 
-  async getUser(
-    data: SigninInputType
-  ): Promise<Record<string, string>> {
+  async getUser(data: SigninInputType): Promise<string> {
     const userInstance = Users.getInstance();
     const users = userInstance.getUsers();
     const isUser = users.find((user) => data.email === user.email);
@@ -40,15 +38,16 @@ class UserService {
     if (!isUser) {
       throw new Error('User does not exist');
     }
-
-    if (isUser.password !== data.password) {
+    const isPasswordCorrect = await comparePassword(
+      data.password,
+      isUser.password
+    );
+    if (!isPasswordCorrect) {
       throw new Error('Incorrect password');
     }
 
     const token = jwt.sign({ id: isUser.id }, process.env.JWT_SECRET);
-    return {
-      token,
-    };
+    return token;
   }
   async getUserBalance(data: SigninInputType) {
     const userInstance = Users.getInstance();

@@ -22,15 +22,19 @@ class OrderService {
         return;
       }
 
-      if (orderData.asset === data.symbol && dataArray.length === 0) {
-        dataArray.push(data);
+      if (orderData.asset !== data.symbol || dataArray.length !== 0) {
+        return;
       }
+      dataArray.push(data);
+      console.log('dataArray', dataArray);
     });
-
-    console.log('dataArray', dataArray);
 
     return;
   }
+
+  #buyOrderWithLeverage() {}
+
+  #buyOrderWithoutLeverage() {}
 
   async placeSellOrder() {}
 }

@@ -27,6 +27,8 @@ class OrderService {
       }
     });
 
+    console.log('dataArray', dataArray);
+
     return;
   }
 

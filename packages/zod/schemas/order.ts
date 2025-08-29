@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
-const TradeSchema = z.enum(['long', 'short']);
-const AssetSchema = z.enum(['BTCUSDT', 'ETHUSDT']);
+const TradeSchema = z.enum(['buy', 'sell']);
+const AssetSchema = z.enum(['BTCUSDT', 'ETHUSDT', 'BNBUSDT']);
 
 export const OrderSchema = z.object({
   type: TradeSchema,

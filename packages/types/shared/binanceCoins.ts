@@ -1,4 +1,4 @@
-type SymbolTypes = 'BTCUSDT' | 'ETHUSDT';
+export type SymbolTypes = 'BTCUSDT' | 'ETHUSDT' | 'BNBUSDT';
 export type MappedBinanceCoinsDataType = {
   data: {
     symbol: SymbolTypes;
@@ -16,14 +16,13 @@ export type DataArrayBinanceCoinsData = {
 };
 
 type EventType = 'trade';
-export type BinanceCoins = 'ETHUSDT' | 'BTCUSDT';
 
 export type IncomingBinanceCoinsType = {
   stream: string;
   data: {
     e: EventType;
     E: number;
-    s: BinanceCoins;
+    s: SymbolTypes;
     t: number;
     p: string;
     q: string;

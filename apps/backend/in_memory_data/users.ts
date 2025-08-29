@@ -1,8 +1,6 @@
 import type { SignupInputType } from '@repo/zod/schemas';
 import type { UserAccount } from '../types/user.account';
-import { randomUUIDv7 } from 'bun';
-
-const randomId = randomUUIDv7('hex');
+import { v4 as uuidv4 } from 'uuid';
 
 export class Users {
   private static instance: Users;
@@ -19,7 +17,7 @@ export class Users {
 
   public addUser(userData: SignupInputType): string {
     const user = {
-      id: randomId,
+      id: uuidv4(),
       email: userData.email,
       password: userData.password,
       balance: {
@@ -29,6 +27,7 @@ export class Users {
       },
     };
     this.users.push(user);
+    console.log('users in memory', this.users);
     return user.id;
   }
   public getUsers() {

@@ -50,12 +50,10 @@ class UserService {
       token,
     };
   }
-  async getUserBalance(
-    data: SigninInputType
-  ): Promise<UserAccountInfo> {
+  async getUserBalance(data: SigninInputType) {
     const userInstance = Users.getInstance();
     const users = userInstance.getUsers();
-    const isUser = users.find((user) => data.id === user.id);
+    const isUser = users.find((user) => data.email === user.email);
 
     if (!isUser) {
       throw new Error('User does not exist');
@@ -66,7 +64,6 @@ class UserService {
     }
 
     return {
-      id: isUser.id,
       balance: isUser.balance,
     };
   }

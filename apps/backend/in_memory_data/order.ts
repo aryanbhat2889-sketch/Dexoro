@@ -1,5 +1,6 @@
 import type { OrderSchemaType } from '@repo/zod/schemas';
 import type { Order } from '../types/order';
+import { v4 as uuidv4 } from 'uuid';
 
 export class OrderData {
   private static instance: OrderData;
@@ -15,7 +16,7 @@ export class OrderData {
 
   public async placeOrder(data: OrderSchemaType, userId: string) {
     const order = {
-      id: String(Math.ceil(Math.random() * 10000000)),
+      id: uuidv4(),
       type: data.type,
       qty: data.qty,
       asset: data.asset,

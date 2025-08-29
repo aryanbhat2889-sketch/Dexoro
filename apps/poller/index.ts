@@ -8,8 +8,8 @@ import {
 } from '@repo/types';
 import { redisClient } from '@repo/redis';
 
-const ASK_MARKUP = 0.013;
-const BID_MARKDOWN = 0.012;
+const ASK_MARKUP = 0.0065;
+const BID_MARKDOWN = 0.0035;
 
 const ws = new WebSocket(
   'wss://stream.binance.com:9443/stream?streams=btcusdt@trade/ethusdt@trade/bnbusdt@trade'

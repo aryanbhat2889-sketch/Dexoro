@@ -19,13 +19,13 @@ export const orderOpen = async (
     }
     const typeOfOrder = validatedPayload.data.type;
     switch (typeOfOrder) {
-      case 'long':
+      case 'buy':
         await orderService.placeBuyOrder(
           validatedPayload.data as OrderSchemaType
         );
         break;
 
-      case 'short':
+      case 'sell':
         await orderService.placeSellOrder();
         break;
 

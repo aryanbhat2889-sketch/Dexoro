@@ -61,12 +61,12 @@ export const userSignin = async (
       return;
     }
 
-    const user = await userService.getUser(
+    const token = await userService.getUser(
       validatedPayload.data as SigninInputType
     );
 
     res.status(200).json({
-      user,
+      token,
     });
   } catch (e) {
     if (e instanceof Error) {

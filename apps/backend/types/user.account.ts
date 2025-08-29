@@ -2,18 +2,11 @@ import type { TradeType } from './trade';
 
 export type UserAccount = {
   id: string;
+  email: string;
   password: string;
   balance: {
     usd: {
       qty: number;
-    };
-    btc?: {
-      qty: number;
-      type: TradeType;
-    };
-    eth?: {
-      qty: number;
-      type: TradeType;
     };
   };
 };

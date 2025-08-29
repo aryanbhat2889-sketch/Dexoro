@@ -2,28 +2,40 @@ import type {
   SigninInputType,
   SignupInputType,
 } from '@repo/zod/schemas';
+import jwt from 'jsonwebtoken';
 
 import type { UserAccountInfo } from '../types/user.account';
 import { Users } from '../in_memory_data/users';
+import { hashPassword } from '../utils/password';
 
 class UserService {
-  async addUser(data: SignupInputType): Promise<void> {
+  async addUser(data: SignupInputType): Promise<string> {
     const userInstance = Users.getInstance();
     const users = userInstance.getUsers();
 
-    const isUser = users.find((user) => user.id === data.id);
+    const isUser = users.find((user) => user.email === data.email);
 
     if (isUser) {
       throw new Error('Email already in use');
     }
 
-    userInstance.addUser(data);
+    const hashedPassword = await hashPassword(data.password);
+
+    data = {
+      email: data.email,
+      password: hashedPassword,
+    };
+
+    const createdUserId = userInstance.addUser(data);
+    return createdUserId;
   }
 
-  async getUser(data: SigninInputType): Promise<UserAccountInfo> {
+  async getUser(
+    data: SigninInputType
+  ): Promise<Record<string, string>> {
     const userInstance = Users.getInstance();
     const users = userInstance.getUsers();
-    const isUser = users.find((user) => data.id === user.id);
+    const isUser = users.find((user) => data.email === user.email);
 
     if (!isUser) {
       throw new Error('User does not exist');
@@ -33,9 +45,9 @@ class UserService {
       throw new Error('Incorrect password');
     }
 
+    const token = jwt.sign({ id: isUser.id }, process.env.JWT_SECRET);
     return {
-      id: isUser.id,
-      balance: isUser.balance,
+      token,
     };
   }
   async getUserBalance(

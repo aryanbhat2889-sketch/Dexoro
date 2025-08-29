@@ -1,5 +1,5 @@
 import type { BinanceCoins } from '@repo/types';
-import type { TradeType } from './trade';
+import type { LeverageOptions, TradeType } from './trade';
 
 export type Order = {
   id: string;
@@ -10,4 +10,10 @@ export type Order = {
   takeProfit?: number;
   userId: string;
   assetPrice: number;
+};
+
+export type PlacedOrder = {
+  type: TradeType;
+  qty: number;
+  leverage: LeverageOptions;
 };

@@ -12,7 +12,7 @@ const ASK_MARKUP = 0.013;
 const BID_MARKDOWN = 0.012;
 
 const ws = new WebSocket(
-  'wss://stream.binance.com:9443/stream?streams=btcusdt@trade/ethusdt@trade'
+  'wss://stream.binance.com:9443/stream?streams=btcusdt@trade/ethusdt@trade/bnbusdt@trade'
 );
 
 ws.onopen = () => {

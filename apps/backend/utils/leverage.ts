@@ -9,7 +9,7 @@ import type { Order } from '../types/order';
 export const dipForLeverageOrders = async () => {
   const redis = await redisClient();
   await redis.subscribe(PUB_SUB_NAME, (message) => {
-    const orders = OrderData.getInstance().getOrders();
+    const orders = OrderData.getInstance().getOpenOrders();
     const parsedData: MappedBinanceCoinsDataType =
       JSON.parse(message);
     const { data } = parsedData;
@@ -17,6 +17,7 @@ export const dipForLeverageOrders = async () => {
     if (orders.length === 0) {
       return;
     }
+    console.log('data', data);
 
     orders.forEach((order) => {
       if (order.leverage !== 1 && order.asset === data.symbol) {
@@ -24,6 +25,13 @@ export const dipForLeverageOrders = async () => {
           (order.openPrice - data.bid) *
           ((order.margin * order.leverage) / order.openPrice);
 
+        console.log({
+          open: order.openPrice,
+          bid: data.bid,
+          margin: order.margin,
+          leverage: order.leverage,
+          loss,
+        });
         if (loss > order.margin) {
           CancelOrder(order, loss, data.bid);
         }

@@ -4,7 +4,6 @@ import type {
 } from '@repo/zod/schemas';
 import jwt from 'jsonwebtoken';
 
-import type { UserAccountInfo } from '../types/user.account';
 import { Users } from '../in_memory_data/users';
 import { comparePassword, hashPassword } from '../utils/password';
 

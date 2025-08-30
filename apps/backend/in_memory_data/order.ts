@@ -27,11 +27,13 @@ export class OrderData {
       status: 'open',
     };
     this.orders.push(order);
-    console.log('orders array', this.orders);
     return order.orderId;
   }
 
-  public getOrders(): Order[] {
-    return this.orders;
+  public getOpenOrders(): Order[] {
+    return this.orders.filter((order) => order.status === 'open');
+  }
+  public getClosedOrders(): Order[] {
+    return this.orders.filter((order) => order.status === 'closed');
   }
 }

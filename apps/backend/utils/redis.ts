@@ -14,6 +14,7 @@ export async function RedisOrder(
   return new Promise(async (resolve, reject) => {
     try {
       const redis = await redisClient();
+      let resolved = false;
 
       await redis.subscribe(PUB_SUB_NAME, async (message: string) => {
         const parsedData: MappedBinanceCoinsDataType =
@@ -21,15 +22,19 @@ export async function RedisOrder(
         const { data } = parsedData;
 
         const redisData = [];
-        if (asset === data.symbol || redisData.length === 0) {
+
+        if (resolved) return;
+        if (data.symbol === asset && redisData.length === 0) {
+          resolved = true;
+          console.log('data.symbol inside redis.ts', data.symbol);
+          await redis.unsubscribe(PUB_SUB_NAME);
           redisData.push({
             asset: data.symbol,
             openPrice: data.ask,
             closePrice: data.bid,
             orderId: uuidv4(),
           });
-
-          await redis.unsubscribe(PUB_SUB_NAME);
+          // setTimeout(() => {}, 1000);
           resolve(redisData[0]);
         }
       });

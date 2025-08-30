@@ -20,11 +20,11 @@ class OrderService {
     if (!user) {
       throw new Error('User not found');
     }
-
-    if (orderData.margin > user?.balance.usd) {
+    const orderMargin = orderData.margin * marginMultiplierForDecimal;
+    if (orderMargin > user?.balance.usd) {
       throw new Error('Insufficient funds');
     }
-
+    console.log('redisAsset', orderData.asset);
     const dataRedis: redisData = await RedisOrder(orderData.asset);
 
     const buyOrderData = {
@@ -33,7 +33,7 @@ class OrderService {
       openPrice: dataRedis.openPrice,
       closePrice: dataRedis.closePrice,
       leverage: orderData.leverage,
-      margin: orderData.margin,
+      margin: orderMargin,
       status: 'open',
       userId,
       type: 'buy',
@@ -45,10 +45,18 @@ class OrderService {
   }
 
   #buyOrder(data: dataOrder, user: UserAccount) {
-    user.balance.usd -= data.margin * marginMultiplierForDecimal;
+    console.log('data', data.margin, 'user', user.balance.usd);
+    user.balance.usd -= data.margin;
     console.log('user balance after updation', user.balance.usd);
-    const orderInstance = OrderData.getInstance();
-    const orderId = orderInstance.placeOrder(data);
+    const orderId = OrderData.getInstance().placeOrder(data);
+    console.log(
+      'OPEN ORDERS',
+      OrderData.getInstance().getOpenOrders()
+    );
+    console.log(
+      'CLOSED ORDERS',
+      OrderData.getInstance().getClosedOrders()
+    );
     return orderId;
   }
 

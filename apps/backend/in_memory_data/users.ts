@@ -21,9 +21,7 @@ export class Users {
       email: userData.email,
       password: userData.password,
       balance: {
-        usd: {
-          qty: 5000,
-        },
+        usd: 5000,
       },
     };
     this.users.push(user);

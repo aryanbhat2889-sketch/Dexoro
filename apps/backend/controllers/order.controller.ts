@@ -18,10 +18,13 @@ export const orderOpen = async (
       return;
     }
     const typeOfOrder = validatedPayload.data.type;
+    const userId = req.user?._id || '';
+
     switch (typeOfOrder) {
       case 'buy':
         await orderService.placeBuyOrder(
-          validatedPayload.data as OrderSchemaType
+          validatedPayload.data as OrderSchemaType,
+          userId
         );
         break;
 

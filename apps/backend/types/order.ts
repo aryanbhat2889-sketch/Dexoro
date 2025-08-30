@@ -6,7 +6,7 @@ export type Order = {
   userId: string;
   type: TradeType;
   margin: number;
-  leverage?: LeverageOptions;
+  leverage: LeverageOptions;
   openPrice: number;
   closePrice?: number;
   asset: SymbolTypes;
@@ -16,4 +16,16 @@ export type Order = {
   status: OrderStatus;
 };
 
-type OrderStatus = 'open' | 'close';
+export type dataOrder = {
+  userId: string;
+  type: TradeType;
+  margin: number;
+  leverage: LeverageOptions;
+  openPrice: number;
+  asset: SymbolTypes;
+  status: OrderStatus;
+};
+
+export type dataOrderEntry = Omit<dataOrder, 'orderId'>;
+const orderStatus = ['open', 'close'];
+type OrderStatus = (typeof orderStatus)[number];

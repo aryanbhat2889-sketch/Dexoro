@@ -1,5 +1,5 @@
 import type { OrderSchemaType } from '@repo/zod/schemas';
-import type { Order } from '../types/order';
+import type { dataOrderEntry, Order } from '../types/order';
 import { v4 as uuidv4 } from 'uuid';
 
 export class OrderData {
@@ -14,15 +14,18 @@ export class OrderData {
     return OrderData.instance;
   }
 
-  public async placeOrder(data: OrderSchemaType, userId: string) {
+  public async placeOrder(data: dataOrderEntry): Promise<string> {
     const order = {
-      id: uuidv4(),
+      orderId: uuidv4(),
+      userId: data.userId,
       type: data.type,
-      qty: data.qty,
+      margin: data.margin,
+      openPrice: data.openPrice,
+      leverage: data.leverage,
       asset: data.asset,
-      userId,
-      assetPrice: 1,
+      status: 'open',
     };
     this.orders.push(order);
+    return order.orderId;
   }
 }

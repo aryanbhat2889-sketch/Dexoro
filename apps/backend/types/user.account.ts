@@ -5,9 +5,7 @@ export type UserAccount = {
   email: string;
   password: string;
   balance: {
-    usd: {
-      qty: number;
-    };
+    usd: number;
   };
 };
 

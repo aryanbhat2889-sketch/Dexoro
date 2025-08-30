@@ -5,11 +5,28 @@ import {
   type DataArrayBinanceCoinsData,
   type MappedBinanceCoinsDataType,
 } from '@repo/types';
+import type { dataOrder, Order } from '../types/order';
+import { Users } from '../in_memory_data/users';
+import type { UserAccount } from '../types/user.account';
+import { OrderData } from '../in_memory_data/order';
 
 class OrderService {
-  async placeBuyOrder(orderData: OrderSchemaType) {
+  async placeBuyOrder(orderData: OrderSchemaType, userId: string) {
+    const getUserInstance = Users.getInstance();
+    const user = getUserInstance.getUser(userId);
+
+    if (!user) {
+      throw new Error('User not found');
+    }
+
+    if (orderData.margin > user?.balance.usd) {
+      throw new Error('Insufficient funds');
+    }
+
     const redis = await redisClient();
     const dataArray: DataArrayBinanceCoinsData[] = [];
+
+    let orderId;
 
     await redis.subscribe(PUB_SUB_NAME, async (message: string) => {
       const parsedData: MappedBinanceCoinsDataType =
@@ -26,15 +43,32 @@ class OrderService {
         return;
       }
       dataArray.push(data);
-      console.log('dataArray', dataArray);
+
+      const dataOrder = {
+        userId,
+        type: orderData.type,
+        margin: orderData.margin,
+        leverage: orderData.leverage,
+        openPrice: dataArray[0].ask,
+        asset: orderData.asset,
+        status: 'open',
+      };
+
+      orderId = await this.#buyOrder(dataOrder, user);
     });
 
-    return;
+    return orderId;
   }
 
-  #buyOrderWithLeverage() {}
+  async #buyOrder(data: dataOrder, user: UserAccount) {
+    const subMargin = user.balance.usd - data.margin;
+    console.log('user balance after sub margin', subMargin);
 
-  #buyOrderWithoutLeverage() {}
+    const orderInstance = OrderData.getInstance();
+    const orderId = orderInstance.placeOrder(data);
+
+    return orderId;
+  }
 
   async placeSellOrder() {}
 }

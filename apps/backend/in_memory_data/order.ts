@@ -1,5 +1,5 @@
-import type { OrderSchemaType } from '@repo/zod/schemas';
 import type { dataOrder, Order } from '../types/order';
+import { marginMultiplierForDecimal } from '../types/decimal';
 
 export class OrderData {
   private static instance: OrderData;
@@ -14,17 +14,20 @@ export class OrderData {
   }
 
   public placeOrder(data: dataOrder): string {
+    const openPrice = data.openPrice;
+    const margin = data.margin * marginMultiplierForDecimal;
     const order = {
       orderId: data.orderId,
       userId: data.userId,
       type: data.type,
-      margin: data.margin,
-      openPrice: data.openPrice,
+      margin,
+      openPrice,
       leverage: data.leverage,
       asset: data.asset,
       status: 'open',
     };
     this.orders.push(order);
+    console.log('orders array', this.orders);
     return order.orderId;
   }
 }

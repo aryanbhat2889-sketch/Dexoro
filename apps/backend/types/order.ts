@@ -17,6 +17,7 @@ export type Order = {
 };
 
 export type redisData = {
+  asset: SymbolTypes;
   orderId: string;
   openPrice: number;
 };

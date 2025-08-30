@@ -20,16 +20,17 @@ export async function RedisOrder(
           JSON.parse(message);
         const { data } = parsedData;
 
-        if (asset !== data.symbol) {
-          return;
+        const redisData = [];
+        if (asset === data.symbol || redisData.length === 0) {
+          redisData.push({
+            asset: data.symbol,
+            openPrice: data.ask,
+            orderId: uuidv4(),
+          });
+          console.log('openPrice', redisData[0].openPrice);
+          await redis.unsubscribe(PUB_SUB_NAME);
+          resolve(redisData[0]);
         }
-
-        const redisData = {
-          openPrice: data.ask,
-          orderId: uuidv4(),
-        };
-        await redis.unsubscribe(PUB_SUB_NAME);
-        resolve(redisData);
       });
     } catch (err) {
       reject(new Error('Error with redis client'));

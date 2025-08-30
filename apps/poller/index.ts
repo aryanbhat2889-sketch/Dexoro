@@ -10,6 +10,7 @@ import { redisClient } from '@repo/redis';
 
 const ASK_MARKUP = 0.0065;
 const BID_MARKDOWN = 0.0035;
+const PRICE_MULTIPLIER_FOR_DECIMAL = 1_00_000_000;
 
 const ws = new WebSocket(
   'wss://stream.binance.com:9443/stream?streams=btcusdt@trade/ethusdt@trade/bnbusdt@trade'
@@ -23,9 +24,10 @@ ws.onmessage = async (message) => {
     message.data.toString()
   );
   const { data } = parsedData;
+  const price = Number(data.p) * PRICE_MULTIPLIER_FOR_DECIMAL;
   if (data) {
-    const ask_price = Number(data.p) + Number(data.p) * ASK_MARKUP;
-    const bid_price = Number(data.p) - Number(data.p) * BID_MARKDOWN;
+    const ask_price = price + price * ASK_MARKUP;
+    const bid_price = price - price * BID_MARKDOWN;
 
     const mapped: MappedBinanceCoinsDataType = {
       data: {

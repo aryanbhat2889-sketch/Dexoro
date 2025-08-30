@@ -1,15 +1,10 @@
 import type { OrderSchemaType } from '@repo/zod/schemas';
-import { redisClient } from '@repo/redis';
-import {
-  PUB_SUB_NAME,
-  type DataArrayBinanceCoinsData,
-  type MappedBinanceCoinsDataType,
-} from '@repo/types';
 import type { dataOrder, redisData } from '../types/order';
 import { Users } from '../in_memory_data/users';
 import type { UserAccount } from '../types/user.account';
 import { OrderData } from '../in_memory_data/order';
 import { RedisOrder } from '../utils/redis';
+import { marginMultiplierForDecimal } from '../types/decimal';
 
 class OrderService {
   async placeBuyOrder(
@@ -18,7 +13,7 @@ class OrderService {
   ): Promise<string | void> {
     const getUserInstance = Users.getInstance();
     const user = getUserInstance.getUser(userId);
-
+    console.log('user balance before updation', user?.balance.usd);
     if (!user) {
       throw new Error('User not found');
     }
@@ -33,7 +28,6 @@ class OrderService {
       ...dataRedis,
       leverage: orderData.leverage,
       margin: orderData.margin,
-      asset: orderData.asset,
       status: 'open',
       userId,
       type: 'buy',
@@ -45,8 +39,8 @@ class OrderService {
   }
 
   #buyOrder(data: dataOrder, user: UserAccount) {
-    user.balance.usd -= data.margin;
-
+    user.balance.usd -= data.margin * marginMultiplierForDecimal;
+    console.log('user balance after updation', user.balance.usd);
     const orderInstance = OrderData.getInstance();
     const orderId = orderInstance.placeOrder(data);
 

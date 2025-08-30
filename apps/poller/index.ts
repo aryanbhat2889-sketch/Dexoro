@@ -26,8 +26,8 @@ ws.onmessage = async (message) => {
   const { data } = parsedData;
   const price = Number(data.p) * PRICE_MULTIPLIER_FOR_DECIMAL;
   if (data) {
-    const ask_price = price + price * ASK_MARKUP;
-    const bid_price = price - price * BID_MARKDOWN;
+    const ask_price = Math.trunc(price + price * ASK_MARKUP);
+    const bid_price = Math.trunc(price - price * BID_MARKDOWN);
 
     const mapped: MappedBinanceCoinsDataType = {
       data: {
@@ -37,6 +37,7 @@ ws.onmessage = async (message) => {
         trade_time: data.T,
       },
     };
+
     const redis = await redisClient();
     const payloadStringified = JSON.stringify(mapped);
     await redis.publish(PUB_SUB_NAME, payloadStringified);

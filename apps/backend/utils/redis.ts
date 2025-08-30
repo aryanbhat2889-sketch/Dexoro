@@ -24,9 +24,8 @@ export async function RedisOrder(
         const redisData = [];
 
         if (resolved) return;
-        if (data.symbol === asset && redisData.length === 0) {
+        if (data.symbol === asset) {
           resolved = true;
-          console.log('data.symbol inside redis.ts', data.symbol);
           await redis.unsubscribe(PUB_SUB_NAME);
           redisData.push({
             asset: data.symbol,
@@ -34,7 +33,6 @@ export async function RedisOrder(
             closePrice: data.bid,
             orderId: uuidv4(),
           });
-          // setTimeout(() => {}, 1000);
           resolve(redisData[0]);
         }
       });

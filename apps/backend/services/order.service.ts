@@ -7,7 +7,7 @@ import { RedisOrder } from '../utils/redis';
 import { marginMultiplierForDecimal } from '../types/decimal';
 import { dipForLeverageOrders } from '../utils/leverage';
 
-dipForLeverageOrders();
+setInterval(dipForLeverageOrders, 5000);
 
 class OrderService {
   async placeBuyOrder(
@@ -24,7 +24,7 @@ class OrderService {
     if (orderMargin > user?.balance.usd) {
       throw new Error('Insufficient funds');
     }
-    console.log('redisAsset', orderData.asset);
+
     const dataRedis: redisData = await RedisOrder(orderData.asset);
 
     const buyOrderData = {
@@ -45,18 +45,10 @@ class OrderService {
   }
 
   #buyOrder(data: dataOrder, user: UserAccount) {
-    console.log('data', data.margin, 'user', user.balance.usd);
     user.balance.usd -= data.margin;
-    console.log('user balance after updation', user.balance.usd);
+
     const orderId = OrderData.getInstance().placeOrder(data);
-    console.log(
-      'OPEN ORDERS',
-      OrderData.getInstance().getOpenOrders()
-    );
-    console.log(
-      'CLOSED ORDERS',
-      OrderData.getInstance().getClosedOrders()
-    );
+
     return orderId;
   }
 

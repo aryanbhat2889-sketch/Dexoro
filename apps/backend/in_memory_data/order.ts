@@ -14,12 +14,11 @@ export class OrderData {
   }
 
   public placeOrder(data: dataOrder): string {
-    const margin = data.margin * marginMultiplierForDecimal;
     const order = {
       orderId: data.orderId,
       userId: data.userId,
       type: data.type,
-      margin,
+      margin: data.margin,
       openPrice: data.openPrice,
       closePrice: data.closePrice,
       leverage: data.leverage,

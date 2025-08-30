@@ -20,9 +20,11 @@ export const orderOpen = async (
     const typeOfOrder = validatedPayload.data.type;
     const userId = req.user?._id || '';
 
+    let orderId;
+
     switch (typeOfOrder) {
       case 'buy':
-        await orderService.placeBuyOrder(
+        orderId = await orderService.placeBuyOrder(
           validatedPayload.data as OrderSchemaType,
           userId
         );
@@ -37,7 +39,7 @@ export const orderOpen = async (
     }
 
     res.status(201).json({
-      msg: 'Order placed',
+      orderId,
     });
   } catch (e) {
     if (e instanceof Error) {

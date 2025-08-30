@@ -8,7 +8,7 @@ export type Order = {
   margin: number;
   leverage: LeverageOptions;
   openPrice: number;
-  closePrice?: number;
+  closePrice: number;
   asset: SymbolTypes;
   stopLoss?: number;
   takeProfit?: number;
@@ -20,6 +20,7 @@ export type redisData = {
   asset: SymbolTypes;
   orderId: string;
   openPrice: number;
+  closePrice: number;
 };
 
 export type dataOrder = {
@@ -29,6 +30,7 @@ export type dataOrder = {
   margin: number;
   leverage: LeverageOptions;
   openPrice: number;
+  closePrice: number;
   asset: SymbolTypes;
   status: OrderStatus;
 };

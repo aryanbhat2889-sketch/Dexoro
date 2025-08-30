@@ -4,7 +4,7 @@ import {
   type MappedBinanceCoinsDataType,
   type SymbolTypes,
 } from '@repo/types';
-import type { OrderSchemaType } from '@repo/zod/schemas';
+
 import { v4 as uuidv4 } from 'uuid';
 import type { redisData } from '../types/order';
 
@@ -25,9 +25,10 @@ export async function RedisOrder(
           redisData.push({
             asset: data.symbol,
             openPrice: data.ask,
+            closePrice: data.bid,
             orderId: uuidv4(),
           });
-          console.log('openPrice', redisData[0].openPrice);
+
           await redis.unsubscribe(PUB_SUB_NAME);
           resolve(redisData[0]);
         }

@@ -1,6 +1,7 @@
 import WebSocket from 'ws';
 
 import {
+  PRICE_MULTIPLIER_FOR_DECIMAL,
   PUB_SUB_NAME,
   QUEUE_NAME,
   type IncomingBinanceCoinsType,
@@ -10,7 +11,6 @@ import { redisClient } from '@repo/redis';
 
 const ASK_MARKUP = 0.0065;
 const BID_MARKDOWN = 0.0035;
-const PRICE_MULTIPLIER_FOR_DECIMAL = 1_00_000_000;
 
 const ws = new WebSocket(
   'wss://stream.binance.com:9443/stream?streams=btcusdt@trade/ethusdt@trade/bnbusdt@trade'

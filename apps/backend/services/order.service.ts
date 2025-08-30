@@ -13,7 +13,7 @@ class OrderService {
   ): Promise<string | void> {
     const getUserInstance = Users.getInstance();
     const user = getUserInstance.getUser(userId);
-    console.log('user balance before updation', user?.balance.usd);
+
     if (!user) {
       throw new Error('User not found');
     }
@@ -25,7 +25,10 @@ class OrderService {
     const dataRedis: redisData = await RedisOrder(orderData.asset);
 
     const buyOrderData = {
-      ...dataRedis,
+      asset: dataRedis.asset,
+      orderId: dataRedis.orderId,
+      openPrice: dataRedis.openPrice,
+      closePrice: dataRedis.closePrice,
       leverage: orderData.leverage,
       margin: orderData.margin,
       status: 'open',

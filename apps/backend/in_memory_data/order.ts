@@ -14,14 +14,14 @@ export class OrderData {
   }
 
   public placeOrder(data: dataOrder): string {
-    const openPrice = data.openPrice;
     const margin = data.margin * marginMultiplierForDecimal;
     const order = {
       orderId: data.orderId,
       userId: data.userId,
       type: data.type,
       margin,
-      openPrice,
+      openPrice: data.openPrice,
+      closePrice: data.closePrice,
       leverage: data.leverage,
       asset: data.asset,
       status: 'open',
@@ -29,5 +29,9 @@ export class OrderData {
     this.orders.push(order);
     console.log('orders array', this.orders);
     return order.orderId;
+  }
+
+  public getOrders(): Order[] {
+    return this.orders;
   }
 }

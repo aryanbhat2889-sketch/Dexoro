@@ -35,5 +35,5 @@ export type dataOrder = {
   status: OrderStatus;
 };
 
-const orderStatus = ['open', 'close'];
+const orderStatus = ['open', 'closed'];
 type OrderStatus = (typeof orderStatus)[number];

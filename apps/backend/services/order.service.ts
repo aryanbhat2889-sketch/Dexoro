@@ -5,6 +5,9 @@ import type { UserAccount } from '../types/user.account';
 import { OrderData } from '../in_memory_data/order';
 import { RedisOrder } from '../utils/redis';
 import { marginMultiplierForDecimal } from '../types/decimal';
+import { dipForLeverageOrders } from '../utils/leverage';
+
+dipForLeverageOrders();
 
 class OrderService {
   async placeBuyOrder(
@@ -46,7 +49,6 @@ class OrderService {
     console.log('user balance after updation', user.balance.usd);
     const orderInstance = OrderData.getInstance();
     const orderId = orderInstance.placeOrder(data);
-
     return orderId;
   }
 

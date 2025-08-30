@@ -7,14 +7,16 @@ import {
 import type { Order } from '../types/order';
 
 export const dipForLeverageOrders = async () => {
-  const orderInstance = OrderData.getInstance();
-  const orders = orderInstance.getOrders();
-
   const redis = await redisClient();
   await redis.subscribe(PUB_SUB_NAME, (message) => {
+    const orders = OrderData.getInstance().getOrders();
     const parsedData: MappedBinanceCoinsDataType =
       JSON.parse(message);
     const { data } = parsedData;
+
+    if (orders.length === 0) {
+      return;
+    }
 
     orders.forEach((order) => {
       if (order.leverage !== 1 && order.asset === data.symbol) {

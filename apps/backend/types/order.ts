@@ -16,7 +16,13 @@ export type Order = {
   status: OrderStatus;
 };
 
+export type redisData = {
+  orderId: string;
+  openPrice: number;
+};
+
 export type dataOrder = {
+  orderId: string;
   userId: string;
   type: TradeType;
   margin: number;
@@ -26,6 +32,5 @@ export type dataOrder = {
   status: OrderStatus;
 };
 
-export type dataOrderEntry = Omit<dataOrder, 'orderId'>;
 const orderStatus = ['open', 'close'];
 type OrderStatus = (typeof orderStatus)[number];

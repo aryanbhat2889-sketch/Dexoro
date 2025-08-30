@@ -20,7 +20,6 @@ async function main() {
     for (const stmt of statements) {
       await client.query(stmt);
     }
-    console.log('Tables created');
   } catch (error) {
     console.error('Error initializing database:', error);
     throw error;

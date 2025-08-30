@@ -1,6 +1,5 @@
 import type { OrderSchemaType } from '@repo/zod/schemas';
-import type { dataOrderEntry, Order } from '../types/order';
-import { v4 as uuidv4 } from 'uuid';
+import type { dataOrder, Order } from '../types/order';
 
 export class OrderData {
   private static instance: OrderData;
@@ -14,9 +13,9 @@ export class OrderData {
     return OrderData.instance;
   }
 
-  public async placeOrder(data: dataOrderEntry): Promise<string> {
+  public placeOrder(data: dataOrder): string {
     const order = {
-      orderId: uuidv4(),
+      orderId: data.orderId,
       userId: data.userId,
       type: data.type,
       margin: data.margin,

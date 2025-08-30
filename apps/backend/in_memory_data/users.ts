@@ -25,7 +25,7 @@ export class Users {
       },
     };
     this.users.push(user);
-    console.log('users in memory', this.users);
+
     return user.id;
   }
   public getUsers() {

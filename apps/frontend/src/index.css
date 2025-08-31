@@ -3,9 +3,17 @@
 :root {
   --theme-color: oklch(35% 0.17 263);
   --theme-color-text: oklch(62% 2% 286deg);
+  --theme-color-primary: oklch(22% 4% 228deg);
+  --theme-color-button: oklch(32% 10% 172deg);
+  --theme-color-green: oklch(81% 32% 156deg);
+  --theme-color-deposit-button: oklch(29% 5% 229deg);
 }
 
 @theme {
   --color-mint-500: var(--theme-color);
   --color-gray-500: var(--theme-color-text);
+  --color-black-500: var(--theme-color-primary);
+  --color-green-500: var(--theme-color-button);
+  --color-green-300: var(--theme-color-green);
+  --color-gray-500: var(--theme-color-deposit-button);
 }

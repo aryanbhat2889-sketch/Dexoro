@@ -1,8 +1,7 @@
 import { z } from 'zod';
 
 const TradeSchema = z.enum(['buy', 'sell']);
-const AssetSchema = z.enum(['BTCUSDT', 'ETHUSDT', 'BNBUSDT']);
-const LeverageSchema = z.enum(['5', '10', '20', '100']);
+export const AssetSchema = z.enum(['BTCUSDT', 'ETHUSDT', 'BNBUSDT']);
 
 const LeverageDefault = 1 as const;
 const Leverage5Percent = 5 as const;

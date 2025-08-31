@@ -1,6 +1,7 @@
 import type { MappedBinanceCoinsDataType } from '@repo/types';
 import { pool } from './index';
 import { dbConnect } from './index';
+import type { TimeIntervalType } from '../zod/schemas';
 
 await dbConnect();
 
@@ -52,7 +53,7 @@ export async function getRecentTrades(
 
 export async function getCandles(
   symbol: string,
-  interval: '1m' | '5m' | '15m' | '30m',
+  interval: TimeIntervalType,
   limit = 100
 ) {
   const viewName = {
@@ -60,6 +61,8 @@ export async function getCandles(
     '5m': 'trade_price_5m',
     '15m': 'trade_price_15m',
     '30m': 'trade_price_30m',
+    '1h': 'trade_price_1h',
+    '1d': 'trade_price_1d',
   }[interval];
 
   const query = `

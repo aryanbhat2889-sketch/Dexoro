@@ -7,6 +7,8 @@
   --theme-color-button: oklch(32% 10% 172deg);
   --theme-color-green: oklch(81% 32% 156deg);
   --theme-color-deposit-button: oklch(29% 5% 229deg);
+  --theme-color-buy-button: oklch(63% 50% 28deg);
+  --theme-color-sell-button: oklch(64% 47% 253deg);
 }
 
 @theme {
@@ -16,4 +18,6 @@
   --color-green-500: var(--theme-color-button);
   --color-green-300: var(--theme-color-green);
   --color-gray-500: var(--theme-color-deposit-button);
+  --color-red-500: var(--theme-color-buy-button);
+  --color-blue-500: var(--theme-color-sell-button);
 }

@@ -11,7 +11,7 @@ type CandleChartProps = {
   data: CandlestickData[];
 };
 
-export const CandleChart: React.FC<CandleChartProps> = ({ data }) => {
+export const TradingView: React.FC<CandleChartProps> = ({ data }) => {
   const chartContainerRef = useRef<HTMLDivElement | null>(null);
   const chartRef = useRef<IChartApi | null>(null);
 
